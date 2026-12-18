@@ -1,0 +1,54 @@
+[
+  {
+    "order_id": "VLR-19AB6A",
+    "created_at": "2026-12-17 22:32",
+    "customer_name": "Hadia Kashif",
+    "phone": "032176",
+    "city": "Faisalabad",
+    "address": "gg",
+    "payment_method": "JazzCash",
+    "transaction_id": "1234",
+    "items": [
+      {
+        "id": 1797528686724,
+        "name": "Champagne Satin Treat Bouquet",
+        "price": 5500,
+        "ribbon": "pink",
+        "message": "yeah write happy birthday",
+        "note": "no",
+        "qty": 1
+      }
+    ],
+    "subtotal": 5500,
+    "delivery_fee": 200,
+    "grand_total": 5700,
+    "receipt_url": "/static/uploads/receipts/e9222e4eec.png",
+    "status": "Pending Verification"
+  },
+  {
+    "order_id": "VLR-70CB72",
+    "created_at": "2026-12-17 22:30",
+    "customer_name": "ddddd",
+    "phone": "r",
+    "city": "Faisalabad",
+    "address": "ff",
+    "payment_method": "JazzCash",
+    "transaction_id": "rr",
+    "items": [
+      {
+        "id": 1797528614625,
+        "name": "Sage & Pearl Keepsake Bouquet",
+        "price": 6200,
+        "ribbon": "no",
+        "message": "",
+        "note": "",
+        "qty": 1
+      }
+    ],
+    "subtotal": 6200,
+    "delivery_fee": 200,
+    "grand_total": 6400,
+    "receipt_url": "/static/uploads/receipts/e624762456.png",
+    "status": "Pending Verification"
+  }
+]

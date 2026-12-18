@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velouraa | Gifts Made With Love</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-bar">
+            <a href="#" class="brand-logo">Velouraa</a>
+            <nav class="nav-links">
+                <a href="#collections">Collections</a>
+                <a href="#bouquets-section">Bouquets</a>
+                <a href="#baskets-section">Gift Baskets</a>
+                <a href="#candles-section">Candles</a>
+            </nav>
+            <button type="button" class="cart-trigger" id="openCartBtn" onclick="velouraaOpenCart()">
+                Cart (<span id="cartCount">0</span>)
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container hero-card">
+                <span class="eyebrow">Luxury Customized Gifting</span>
+                <h1>Gifts Made With Love</h1>
+                <p class="hero-copy">
+                    Bespoke gift bouquets, curated baskets, and luxury candles crafted to make every moment special.
+                </p>
+                <div class="hero-actions">
+                    <a href="#bouquets-section" class="btn-primary">Explore Bouquets</a>
+                    <a href="#baskets-section" class="btn-outline">Explore Gift Baskets</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category Overview + Quick Jump Tabs -->
+        <section id="collections" class="collections-section reveal is-visible">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">Signature Collections</span>
+                    <h2>Curated With Care</h2>
+                    <p>Select a category below to browse or customize your gift.</p>
+                </div>
+
+                <div class="category-tabs">
+                    <button type="button" class="tab-btn active" data-filter="all">All Collections</button>
+                    <button type="button" class="tab-btn" data-filter="bouquets">Customized Bouquets</button>
+                    <button type="button" class="tab-btn" data-filter="baskets">Gift Baskets</button>
+                    <button type="button" class="tab-btn" data-filter="candles">Scented Candles</button>
+                </div>
+
+                <div class="cards-grid">
+                    <a href="#bouquets-section" class="luxury-card card-link reveal is-visible">
+                        <div class="card-badge">Bespoke</div>
+                        <h3>Customized Bouquets</h3>
+                        <p>Luxury wrapped gift bouquets tailored with your favorite treats and keepsakes.</p>
+                    </a>
+
+                    <a href="#baskets-section" class="luxury-card featured-card card-link reveal is-visible">
+                        <div class="card-badge">Most Loved</div>
+                        <h3>Gift Baskets</h3>
+                        <p>Handpicked hampers curated for birthdays, weddings, and special milestones.</p>
+                    </a>
+
+                    <a href="#candles-section" class="luxury-card card-link reveal is-visible">
+                        <div class="card-badge">Aromatic</div>
+                        <h3>Scented Candles</h3>
+                        <p>Soft, soothing fragrances poured in aesthetic jars to warm every space.</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 1: BOUQUETS -->
+        <section id="bouquets-section" class="category-section section-ivory reveal is-visible" data-category="bouquets">
+            <div class="container">
+                <div class="category-header">
+                    <div>
+                        <span class="eyebrow">Collection 01</span>
+                        <h2>Customized Bouquets</h2>
+                        <p>Luxury wrapped gift bouquets — click any bouquet to view full details and customize.</p>
+                    </div>
+                    <span class="section-pill">Bouquets</span>
+                </div>
+
+                <div class="product-grid">
+                    <article class="product-card reveal is-visible"
+                        data-name="Velvet Rose Ribbon Bouquet"
+                        data-price="4800"
+                        data-category="Bouquet"
+                        data-image="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=900&q=80"
+                        data-desc="Hand-wrapped luxury bouquet finished with satin ribbons, layered aesthetic sheets, and a personalized message card crafted to leave a lasting impression."
+                        data-includes="Luxury double-layer wrapping paper|Hand-tied satin ribbon bow|Personalized Velouraa message card|Custom color styling of your choice">
+                        <div class="product-media media-blush">
+                            <span class="product-tag">Bouquet</span>
+                            <div class="media-monogram">Velouraa</div>
+                        </div>
+                        <div class="product-body">
+                            <div class="product-top">
+                                <h3>Velvet Rose Ribbon Bouquet</h3>
+                                <span class="product-price">PKR 4,800</span>
+                            </div>
+                            <p class="product-desc">Soft blush wrapping with custom ribbon shade and personal gift card.</p>
+                            <button type="button" class="btn-card customize-btn" onclick="velouraaOpenModal(this, event)">Customize Gift</button>
+                        </div>
+                    </article>
+
+                    <article class="product-card reveal is-visible"
+                        data-name="Champagne Satin Treat Bouquet"
+                        data-price="5500"
+                        data-category="Bouquet"
+                        data-image="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=900&q=80"
+                        data-desc="A warm, romantic treat bouquet combining curated chocolates and keepsakes arranged inside champagne-toned layered wrapping."
+                        data-includes="Assorted premium chocolates|Layered ivory &amp; champagne wrap|Custom satin bow finish|Handwritten gift card">
+                        <div class="product-media media-cream-rose">
+                            <span class="product-tag">Bouquet</span>
+                            <div class="media-monogram">Velouraa</div>
+                        </div>
+                        <div class="product-body">
+                            <div class="product-top">
+                                <h3>Champagne Satin Treat Bouquet</h3>
+                                <span class="product-price">PKR 5,500</span>
+                            </div>
+                            <p class="product-desc">Warm ivory &amp; champagne wrap filled with curated keepsakes and chocolates.</p>
+                            <button type="button" class="btn-card customize-btn" onclick="velouraaOpenModal(this, event)">Customize Gift</button>
+                        </div>
+                    </article>
+
+                    <article class="product-card reveal is-visible"
+                        data-name="Sage & Pearl Keepsake Bouquet"
+                        data-price="6200"
+                        data-category="Bouquet"
+                        data-image="https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?auto=format&fit=crop&w=900&q=80"
+                        data-desc="An elevated sage-inspired keepsake bouquet decorated with delicate pearl accents and soft matte sheets for memorable gifting."
+                        data-includes="Pearl &amp; satin accent detailing|Matte layered wrapping sheets|Curated keepsake filler|Custom note card">
+                        <div class="product-media media-ivory-sage">
+                            <span class="product-tag">Bouquet</span>
+                            <div class="media-monogram">Velouraa</div>
+                        </div>
+                        <div class="product-body">
+                            <div class="product-top">
+                                <h3>Sage &amp; Pearl Keepsake Bouquet</h3>
+                                <span class="product-price">PKR 6,200</span>
+                            </div>
+                            <p class="product-desc">Aesthetic sage green layering finished with satin bow and custom note.</p>
+                            <button type="button" class="btn-card customize-btn" onclick="velouraaOpenModal(this, event)">Customize Gift</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: GIFT BASKETS -->
+        <section id="baskets-section" class="category-section section-blush reveal is-visible" data-category="baskets">
+            <div class="container">
+                <div class="category-header">
+                    <div>
+                        <span class="eyebrow">Collection 02</span>
+                        <h2>Gift Baskets</h2>
+                        <p>Curated luxury hampers — click any basket to view included items and customize.</p>
+                    </div>
+                    <span class="section-pill">Baskets</span>
+                </div>
+
+                <div class="product-grid">
+                    <article class="product-card reveal is-visible"
+                        data-name="Ivory & Sage Celebration Basket"
+                        data-price="7500"
+                        data-category="Gift Basket"
+                        data-image="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=900&q=80"
+                        data-desc="A thoughtfully curated celebration basket styled in ivory, sage green, and soft gold tones — ideal for birthdays, anniversaries, and thank-you gifts."
+                        data-includes="Woven luxury gift basket|Curated treats &amp; keepsakes|Decorative tissue &amp; ribbon styling|Personalized greeting card">
+                        <div class="product-media media-ivory-sage">
+                            <span class="product-tag">Gift Basket</span>
+                            <div class="media-monogram">Velouraa</div>
+                        </div>
+                        <div class="product-body">
+                            <div class="product-top">
+                                <h3>Ivory &amp; Sage Celebration Basket</h3>
+                                <span class="product-price">PKR 7,500</span>
+                            </div>
+                            <p class="product-desc">Curated keepsake hamper styled in ivory, sage green, and soft gold.</p>
+                            <button type="button" class="btn-card customize-btn" onclick="velouraaOpenModal(this, event)">Customize Gift</button>
+                        </div>
+                    </article>
+
+                    <article class="product-card reveal is-visible"
+                        data-name="Blush Luxe Birthday Hamper"
+                        data-price="8900"
+                        data-category="Gift Basket"
+                        data-image="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=900&q=80"
+                        data-desc="Our signature birthday hamper packed with sweet indulgences and thoughtful keepsakes wrapped with a delicate blush aesthetic."
+                        data-includes="Decorative keepsake hamper box|Assorted gourmet treats|Ribbon-tied aesthetic packaging|Handwritten birthday card">
+                        <div class="product-media media-blush">
+                            <span class="product-tag">Gift Basket</span>
+                            <div class="media-monogram">Velouraa</div>
+                        </div>
+                        <div class="product-body">
+                            <div class="product-top">
+                                <h3>Blush Luxe Birthday Hamper</h3>
+                                <span class="product-price">PKR 8,900</span>
+                            </div>
+                            <p class="product-desc">Filled with personalized keepsakes, treats, and a handwritten message card.</p>
+                            <button type="button" class="btn-card customize-btn" onclick="velouraaOpenModal(this, event)">Customize Gift</button>
+                        </div>
+                    </article>
+
+                    <article class="product-card reveal is-visible"
+                        data-name="Royal Cocoa & Cream Basket"
+                        data-price="10500"
+                        data-category="Gift Basket"
+                        data-image="https://images.unsplash.com/photo-1607083206968-13611e3d76db?auto=format&fit=crop&w=900&q=80"
+                        data-desc="A grand statement hamper designed for milestone celebrations, layered with cream ribbons and rich cocoa accents."
+                        data-includes="Large statement woven basket|Premium assorted chocolates &amp; snacks|Layered satin ribbon finishing|Custom Velouraa card">
+                        <div class="product-media media-cream-rose">
+                            <span class="product-tag">Gift Basket</span>
+                            <div class="media-monogram">Velouraa</div>
+                        </div>
+                        <div class="product-body">
+                            <div class="product-top">
+                                <h3>Royal Cocoa &amp; Cream Basket</h3>
+                                <span class="product-price">PKR 10,500</span>
+                            </div>
+                            <p class="product-desc">Statement woven basket dressed in warm cream ribbons for grand occasions.</p>
+                            <button type="button" class="btn-card customize-btn" onclick="velouraaOpenModal(this, event)">Customize Gift</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: CANDLES -->
+        <section id="candles-section" class="category-section section-sage reveal is-visible" data-category="candles">
+            <div class="container">
+                <div class="category-header">
+                    <div>
+                        <span class="eyebrow">Collection 03</span>
+                        <h2>Scented Candles</h2>
+                        <p>Aesthetic scented candles — click any candle to see notes, details, and customize.</p>
+                    </div>
+                    <span class="section-pill">Candles</span>
+                </div>
+
+                <div class="product-grid">
+                    <article class="product-card reveal is-visible"
+                        data-name="Vanilla Blush Jar Candle"
+                        data-price="2900"
+                        data-category="Candle"
+                        data-image="https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=900&q=80"
+                        data-desc="Soft, creamy vanilla fragrance hand-poured into an aesthetic keepsake jar to bring warmth and calm to any room."
+                        data-includes="Hand-poured scented soy candle|Aesthetic reusable ceramic jar|Ribbon-wrapped gift packaging|Optional custom label note">
+                        <div class="product-media media-cream-rose">
+                            <span class="product-tag">Candle</span>
+                            <div class="media-monogram">Velouraa</div>
+                        </div>
+                        <div class="product-body">
+                            <div class="product-top">
+                                <h3>Vanilla Blush Jar Candle</h3>
+                                <span class="product-price">PKR 2,900</span>
+                            </div>
+                            <p class="product-desc">Warm sweet vanilla aroma poured in an aesthetic keepsake ceramic jar.</p>
+                            <button type="button" class="btn-card customize-btn" onclick="velouraaOpenModal(this, event)">Customize Gift</button>
+                        </div>
+                    </article>
+
+                    <article class="product-card reveal is-visible"
+                        data-name="White Tea & Sage Candle"
+                        data-price="3200"
+                        data-category="Candle"
+                        data-image="https://images.unsplash.com/photo-1572726729207-a78d6feb18d7?auto=format&fit=crop&w=900&q=80"
+                        data-desc="A crisp, soothing blend of white tea and fresh sage housed in frosted glass with minimalist ribbon styling."
+                        data-includes="Frosted glass keepsake jar|Fresh white tea &amp; sage scent|Custom printed message label|Gift box packaging">
+                        <div class="product-media media-ivory-sage">
+                            <span class="product-tag">Candle</span>
+                            <div class="media-monogram">Velouraa</div>
+                        </div>
+                        <div class="product-body">
+                            <div class="product-top">
+                                <h3>White Tea &amp; Sage Candle</h3>
+                                <span class="product-price">PKR 3,200</span>
+                            </div>
+                            <p class="product-desc">Crisp calming fragrance with custom label printing on frosted glass.</p>
+                            <button type="button" class="btn-card customize-btn" onclick="velouraaOpenModal(this, event)">Customize Gift</button>
+                        </div>
+                    </article>
+
+                    <article class="product-card reveal is-visible"
+                        data-name="Caramel Amber Gift Candle"
+                        data-price="3500"
+                        data-category="Candle"
+                        data-image="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=900&q=80"
+                        data-desc="Cozy golden amber blended with subtle caramel sweetness, presented inside a ribbon-tied box ready for gifting."
+                        data-includes="Golden amber scented candle|Ribbon-tied luxury gift box|Long-lasting clean burn wick|Custom note card">
+                        <div class="product-media media-blush">
+                            <span class="product-tag">Candle</span>
+                            <div class="media-monogram">Velouraa</div>
+                        </div>
+                        <div class="product-body">
+                            <div class="product-top">
+                                <h3>Caramel Amber Gift Candle</h3>
+                                <span class="product-price">PKR 3,500</span>
+                            </div>
+                            <p class="product-desc">Cozy golden amber scent packaged in a ribbon-tied keepsake box.</p>
+                            <button type="button" class="btn-card customize-btn" onclick="velouraaOpenModal(this, event)">Customize Gift</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p class="footer-brand">Velouraa</p>
+            <p class="footer-tagline">Gifts made with love.</p>
+        </div>
+    </footer>
+
+    <!-- Product Detail & Customize Modal -->
+    <div id="customizeModal" class="overlay-modal">
+        <div class="modal-box">
+            <button type="button" class="modal-close" id="closeModalBtn" onclick="velouraaCloseModal()">&times;</button>
+
+            <div class="product-detail-layout">
+                <div class="detail-image-wrap">
+                    <img id="modalProductImage" src="" alt="Velouraa Gift Preview" class="detail-image">
+                </div>
+
+                <div class="detail-info-box">
+                    <span class="eyebrow" id="modalCategory">Custom Gift</span>
+                    <h3 id="modalProductName">Product Name</h3>
+                    <p class="modal-price" id="modalProductPrice">PKR 0</p>
+                    <p class="detail-desc" id="modalProductDesc"></p>
+
+                    <div class="detail-includes-box">
+                        <h4>Includes</h4>
+                        <ul class="detail-includes-list" id="modalProductIncludes"></ul>
+                    </div>
+
+                    <form id="customizeForm">
+                        <label class="field-label" for="ribbonShade">Ribbon / Wrap Preference</label>
+                        <input type="text" id="ribbonShade" class="field-input" placeholder="e.g. Emerald green wrap with gold ribbon..." required>
+
+                        <label class="field-label" for="giftMessage">Customized Gift Message</label>
+                        <input type="text" id="giftMessage" class="field-input" placeholder="Write a sweet note for the card...">
+
+                        <label class="field-label" for="specialNote">Special Instructions</label>
+                        <textarea id="specialNote" class="field-input" rows="2" placeholder="Any wrapping, items, or delivery preferences..."></textarea>
+
+                        <div class="qty-row">
+                            <span class="field-label">Quantity</span>
+                            <div class="qty-controls">
+                                <button type="button" class="qty-btn" id="qtyMinus" onclick="velouraaChangeQty(-1)">-</button>
+                                <span id="qtyValue">1</span>
+                                <button type="button" class="qty-btn" id="qtyPlus" onclick="velouraaChangeQty(1)">+</button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary full-btn">Add Customized Gift to Cart</button>
+                        <p class="detail-note-line">Note: Wrapping &amp; shade may vary slightly depending on availability.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart & Advance Payment Checkout Drawer -->
+    <div id="cartDrawer" class="overlay-drawer">
+        <aside class="cart-panel">
+            <div class="cart-header">
+                <h3>Your Velouraa Bag</h3>
+                <button type="button" class="modal-close" id="closeCartBtn" onclick="velouraaCloseCart()">&times;</button>
+            </div>
+
+            <div class="cart-items" id="cartItemsList">
+                <p class="empty-cart">Your bag is empty. Customize a gift to get started.</p>
+            </div>
+
+            <div id="checkoutBox" style="display: none; border-top: 1px solid rgba(73,59,55,0.14); padding-top: 12px; margin-bottom: 10px;">
+                <p style="font-size: 12px; background: rgba(232,200,200,0.45); padding: 10px; border-radius: 12px; margin-bottom: 8px;">
+                    <strong>Advance Payment Only (No COD):</strong><br>
+                    JazzCash / EasyPaisa / Bank: <strong>03XX-XXXXXXX</strong> (Velouraa)<br>
+                    Send Grand Total and upload payment receipt below. Order stays <strong>Pending Verification</strong> until confirmed.
+                </p>
+
+                <label class="field-label" for="custName">Recipient / Customer Name</label>
+                <input type="text" id="custName" class="field-input" placeholder="Enter full name">
+
+                <label class="field-label" for="custPhone">Phone / WhatsApp</label>
+                <input type="text" id="custPhone" class="field-input" placeholder="03XX-XXXXXXX">
+
+                <label class="field-label" for="custCity">Delivery City</label>
+                <select id="custCity" class="field-input" onchange="velouraaUpdateTotals()">
+                    <option value="200">Faisalabad (PKR 200)</option>
+                    <option value="300">Lahore (PKR 300)</option>
+                    <option value="350">Islamabad / Rawalpindi (PKR 350)</option>
+                    <option value="400">Karachi (PKR 400)</option>
+                    <option value="450">Other Cities (PKR 450)</option>
+                </select>
+
+                <label class="field-label" for="custAddress">Delivery Address</label>
+                <input type="text" id="custAddress" class="field-input" placeholder="House/Street, Area">
+
+                <label class="field-label" for="paymentMethod">Advance Payment Method</label>
+                <select id="paymentMethod" class="field-input">
+                    <option value="JazzCash">JazzCash</option>
+                    <option value="EasyPaisa">EasyPaisa</option>
+                    <option value="Bank Transfer">Bank Transfer</option>
+                </select>
+
+                <label class="field-label" for="transactionId">Transaction ID / Sender Number (Optional)</label>
+                <input type="text" id="transactionId" class="field-input" placeholder="e.g. TID 849201948 or sender number">
+
+                <label class="field-label" for="paymentReceipt">Upload Payment Receipt Screenshot *</label>
+                <input type="file" id="paymentReceipt" class="field-input" accept="image/*">
+            </div>
+
+            <div class="cart-footer">
+                <div class="subtotal-row">
+                    <span>Subtotal</span>
+                    <strong id="cartSubtotal">PKR 0</strong>
+                </div>
+                <div class="subtotal-row" style="font-size: 14px; margin-bottom: 8px;">
+                    <span>Delivery Charges</span>
+                    <strong id="deliveryFee">PKR 0</strong>
+                </div>
+                <div class="subtotal-row" style="font-size: 17px; border-top: 1px dashed rgba(73,59,55,0.2); padding-top: 8px;">
+                    <span>Grand Total (Advance)</span>
+                    <strong id="grandTotal">PKR 0</strong>
+                </div>
+                <button type="button" class="btn-primary full-btn" id="checkoutDemoBtn" onclick="velouraaCheckoutStep()">Proceed to Checkout</button>
+                <p class="checkout-note" id="checkoutMsg"></p>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        var velouraaActiveProduct = null;
+        var velouraaQty = 1;
+        var velouraaCart = [];
+        var velouraaSubtotal = 0;
+        var velouraaCheckoutOpen = false;
+        var velouraaScrollY = 0;
+
+        function velouraaOpenModal(btnEl, ev) {
+            if (ev) {
+                ev.preventDefault();
+                ev.stopPropagation();
+            }
+            velouraaScrollY = window.scrollY || window.pageYOffset || 0;
+            var card = btnEl ? btnEl.closest('.product-card') : null;
+            var headingEl = card ? card.querySelector('h3') : null;
+            var descEl = card ? card.querySelector('.product-desc') : null;
+
+            velouraaActiveProduct = {
+                name: (card && card.getAttribute('data-name')) || (headingEl ? headingEl.textContent : 'Customized Gift'),
+                price: Number(card && card.getAttribute('data-price')) || 3000,
+                category: (card && card.getAttribute('data-category')) || 'Custom Gift',
+                image: (card && card.getAttribute('data-image')) || 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=900&q=80',
+                desc: (card && card.getAttribute('data-desc')) || (descEl ? descEl.textContent : ''),
+                includes: (card && card.getAttribute('data-includes')) || 'Custom Velouraa wrapping|Personalized gift card'
+            };
+
+            velouraaQty = 1;
+            document.getElementById('qtyValue').textContent = velouraaQty;
+            document.getElementById('modalCategory').textContent = velouraaActiveProduct.category;
+            document.getElementById('modalProductName').textContent = velouraaActiveProduct.name;
+            document.getElementById('modalProductPrice').textContent = 'PKR ' + velouraaActiveProduct.price.toLocaleString();
+            document.getElementById('modalProductImage').src = velouraaActiveProduct.image;
+            document.getElementById('modalProductImage').alt = velouraaActiveProduct.name;
+            document.getElementById('modalProductDesc').textContent = velouraaActiveProduct.desc;
+
+            var includesList = document.getElementById('modalProductIncludes');
+            includesList.innerHTML = '';
+            var items = velouraaActiveProduct.includes.split('|');
+            for (var idx = 0; idx < items.length; idx++) {
+                var li = document.createElement('li');
+                li.textContent = items[idx].trim();
+                includesList.appendChild(li);
+            }
+
+            document.getElementById('ribbonShade').value = '';
+            document.getElementById('giftMessage').value = '';
+            document.getElementById('specialNote').value = '';
+
+            var modal = document.getElementById('customizeModal');
+            modal.classList.add('is-open');
+            modal.style.display = 'flex';
+            if (btnEl && typeof btnEl.blur === 'function') {
+                btnEl.blur();
+            }
+            window.scrollTo(0, velouraaScrollY);
+        }
+
+        function velouraaCloseModal() {
+            var modal = document.getElementById('customizeModal');
+            modal.classList.remove('is-open');
+            modal.style.display = 'none';
+            window.scrollTo(0, velouraaScrollY);
+        }
+
+        function velouraaChangeQty(delta) {
+            var nextQty = velouraaQty + delta;
+            if (nextQty >= 1) {
+                velouraaQty = nextQty;
+                document.getElementById('qtyValue').textContent = velouraaQty;
+            }
+        }
+
+        function velouraaOpenCart() {
+            document.getElementById('checkoutMsg').textContent = '';
+            var drawer = document.getElementById('cartDrawer');
+            drawer.classList.add('is-open');
+            drawer.style.display = 'flex';
+        }
+
+        function velouraaCloseCart() {
+            var drawer = document.getElementById('cartDrawer');
+            drawer.classList.remove('is-open');
+            drawer.style.display = 'none';
+        }
+
+        function velouraaUpdateTotals() {
+            var citySelect = document.getElementById('custCity');
+            var delivery = velouraaCart.length > 0 ? Number(citySelect.value) : 0;
+            var total = velouraaSubtotal + delivery;
+            document.getElementById('cartSubtotal').textContent = 'PKR ' + velouraaSubtotal.toLocaleString();
+            document.getElementById('deliveryFee').textContent = 'PKR ' + delivery.toLocaleString();
+            document.getElementById('grandTotal').textContent = 'PKR ' + total.toLocaleString();
+        }
+
+        function velouraaRemoveItem(itemId) {
+            var updated = [];
+            for (var x = 0; x < velouraaCart.length; x++) {
+                if (velouraaCart[x].id !== itemId) {
+                    updated.push(velouraaCart[x]);
+                }
+            }
+            velouraaCart = updated;
+            velouraaRenderCart();
+        }
+
+        function velouraaRenderCart() {
+            var totalItems = 0;
+            var subtotal = 0;
+
+            for (var i = 0; i < velouraaCart.length; i++) {
+                totalItems += velouraaCart[i].qty;
+                subtotal += velouraaCart[i].price * velouraaCart[i].qty;
+            }
+
+            velouraaSubtotal = subtotal;
+            document.getElementById('cartCount').textContent = totalItems;
+
+            var listEl = document.getElementById('cartItemsList');
+            var checkoutBox = document.getElementById('checkoutBox');
+            var checkoutBtn = document.getElementById('checkoutDemoBtn');
+
+            if (velouraaCart.length === 0) {
+                listEl.innerHTML = '<p class="empty-cart">Your bag is empty. Customize a gift to get started.</p>';
+                checkoutBox.style.display = 'none';
+                velouraaCheckoutOpen = false;
+                checkoutBtn.textContent = 'Proceed to Checkout';
+                velouraaUpdateTotals();
+                return;
+            }
+
+            listEl.innerHTML = '';
+            for (var j = 0; j < velouraaCart.length; j++) {
+                var item = velouraaCart[j];
+                var lineTotal = item.price * item.qty;
+
+                var box = document.createElement('div');
+                box.className = 'cart-item';
+
+                var topRow = document.createElement('div');
+                topRow.className = 'cart-item-top';
+                topRow.innerHTML = '<strong></strong><span></span>';
+                topRow.children[0].textContent = item.name;
+                topRow.children[1].textContent = 'PKR ' + lineTotal.toLocaleString();
+                box.appendChild(topRow);
+
+                var styleP = document.createElement('p');
+                styleP.className = 'cart-meta';
+                styleP.textContent = 'Style: ' + item.ribbon + ' x ' + item.qty;
+                box.appendChild(styleP);
+
+                if (item.message) {
+                    var msgP = document.createElement('p');
+                    msgP.className = 'cart-meta';
+                    msgP.textContent = 'Note: "' + item.message + '"';
+                    box.appendChild(msgP);
+                }
+
+                if (item.note) {
+                    var noteP = document.createElement('p');
+                    noteP.className = 'cart-meta';
+                    noteP.textContent = 'Instruction: ' + item.note;
+                    box.appendChild(noteP);
+                }
+
+                var remBtn = document.createElement('button');
+                remBtn.type = 'button';
+                remBtn.className = 'remove-item';
+                remBtn.textContent = 'Remove';
+                (function (targetId) {
+                    remBtn.onclick = function () {
+                        velouraaRemoveItem(targetId);
+                    };
+                })(item.id);
+                box.appendChild(remBtn);
+
+                listEl.appendChild(box);
+            }
+
+            velouraaUpdateTotals();
+        }
+
+        function velouraaCheckoutStep() {
+            var checkoutMsg = document.getElementById('checkoutMsg');
+            var checkoutBox = document.getElementById('checkoutBox');
+            var checkoutBtn = document.getElementById('checkoutDemoBtn');
+            var citySelect = document.getElementById('custCity');
+
+            if (velouraaCart.length === 0) {
+                checkoutMsg.textContent = 'Please add a customized gift first.';
+                return;
+            }
+
+            if (!velouraaCheckoutOpen) {
+                checkoutBox.style.display = 'block';
+                velouraaCheckoutOpen = true;
+                checkoutBtn.textContent = 'Submit for Payment Verification';
+                checkoutMsg.textContent = 'Send advance payment, fill details, and upload receipt screenshot.';
+                return;
+            }
+
+            var nameVal = document.getElementById('custName').value.trim();
+            var phoneVal = document.getElementById('custPhone').value.trim();
+            var addrVal = document.getElementById('custAddress').value.trim();
+            var methodVal = document.getElementById('paymentMethod').value;
+            var tidVal = document.getElementById('transactionId').value.trim();
+            var receiptInput = document.getElementById('paymentReceipt');
+            var receiptFile = receiptInput.files && receiptInput.files[0];
+
+            if (!nameVal || !phoneVal || !addrVal) {
+                checkoutMsg.textContent = 'Please enter name, phone, and delivery address.';
+                return;
+            }
+
+            if (!receiptFile) {
+                checkoutMsg.textContent = 'Please upload your advance payment receipt screenshot first.';
+                return;
+            }
+
+            var cityLabel = citySelect.options[citySelect.selectedIndex].text.split(' (')[0];
+            var deliveryFee = Number(citySelect.value);
+
+            var formData = new FormData();
+            formData.append('customer_name', nameVal);
+            formData.append('phone', phoneVal);
+            formData.append('city', cityLabel);
+            formData.append('delivery_fee', String(deliveryFee));
+            formData.append('address', addrVal);
+            formData.append('payment_method', methodVal);
+            formData.append('transaction_id', tidVal);
+            formData.append('items', JSON.stringify(velouraaCart));
+            formData.append('receipt', receiptFile);
+
+            checkoutBtn.disabled = true;
+            checkoutMsg.textContent = 'Uploading receipt and submitting order...';
+
+            fetch('/api/orders', {
+                method: 'POST',
+                body: formData
+            })
+            .then(function (res) {
+                return res.json().then(function (data) {
+                    return { ok: res.ok, data: data };
+                });
+            })
+            .then(function (result) {
+                checkoutBtn.disabled = false;
+                if (!result.ok) {
+                    checkoutMsg.textContent = result.data.error || 'Could not submit order.';
+                    return;
+                }
+                checkoutMsg.textContent = 'Order ' + result.data.order_id + ' saved as "' + result.data.status + '". Once you verify payment on /orders, it becomes Confirmed.';
+                velouraaCart = [];
+                velouraaRenderCart();
+                document.getElementById('custName').value = '';
+                document.getElementById('custPhone').value = '';
+                document.getElementById('custAddress').value = '';
+                document.getElementById('transactionId').value = '';
+                receiptInput.value = '';
+            })
+            .catch(function () {
+                checkoutBtn.disabled = false;
+                checkoutMsg.textContent = 'Network error while submitting receipt.';
+            });
+        }
+
+        document.getElementById('customizeForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (!velouraaActiveProduct) return;
+
+            velouraaCart.push({
+                id: Date.now() + Math.floor(Math.random() * 1000),
+                name: velouraaActiveProduct.name,
+                price: velouraaActiveProduct.price,
+                ribbon: document.getElementById('ribbonShade').value.trim(),
+                message: document.getElementById('giftMessage').value.trim(),
+                note: document.getElementById('specialNote').value.trim(),
+                qty: velouraaQty
+            });
+
+            document.getElementById('checkoutMsg').textContent = '';
+            velouraaCloseModal();
+            velouraaRenderCart();
+            velouraaOpenCart();
+        });
+
+        document.getElementById('customizeModal').addEventListener('click', function (e) {
+            if (e.target === this) {
+                velouraaCloseModal();
+            }
+        });
+
+        document.getElementById('cartDrawer').addEventListener('click', function (e) {
+            if (e.target === this) {
+                velouraaCloseCart();
+            }
+        });
+
+        var tabButtons = document.querySelectorAll('.tab-btn');
+        var categorySections = document.querySelectorAll('.category-section');
+        for (var i = 0; i < tabButtons.length; i++) {
+            tabButtons[i].addEventListener('click', function () {
+                for (var j = 0; j < tabButtons.length; j++) {
+                    tabButtons[j].classList.remove('active');
+                }
+                this.classList.add('active');
+
+                var selected = this.getAttribute('data-filter');
+                for (var k = 0; k < categorySections.length; k++) {
+                    var sec = categorySections[k];
+                    if (selected === 'all' || sec.getAttribute('data-category') === selected) {
+                        sec.style.display = 'block';
+                        sec.classList.add('is-visible');
+                    } else {
+                        sec.style.display = 'none';
+                    }
+                }
+            });
+        }
+
+        var header = document.querySelector('.site-header');
+        window.addEventListener('scroll', function () {
+            if (window.scrollY > 18) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>

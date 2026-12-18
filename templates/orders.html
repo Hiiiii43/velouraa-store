@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velouraa — Orders Dashboard</title>
+  <style>
+    :root {
+      --bg: #fdf8f9;
+      --surface: #ffffff;
+      --rose: #b85d75;
+      --rose-dark: #8e3f55;
+      --ink: #2b1d22;
+      --muted: #6e5960;
+      --border: #f0dde3;
+      --pending-bg: #fff6e0;
+      --pending-fg: #8f5b00;
+      --ok-bg: #e7f7ed;
+      --ok-fg: #1b6b3a;
+      --bad-bg: #fdebec;
+      --bad-fg: #9c2432;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 24px 16px 60px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 20px;
+    }
+
+    .topbar h1 {
+      font-size: 1.45rem;
+      color: var(--rose-dark);
+    }
+
+    .topbar p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.15s ease;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--rose-dark);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      background: #fff2f6;
+    }
+
+    .btn-confirm {
+      background: #1f7a43;
+      color: #fff;
+    }
+
+    .btn-confirm:hover {
+      background: #175e33;
+    }
+
+    .btn-reject {
+      background: #b82c3a;
+      color: #fff;
+    }
+
+    .btn-reject:hover {
+      background: #92202b;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .filter-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .filter-pill.active {
+      background: var(--rose);
+      color: #fff;
+      border-color: var(--rose);
+    }
+
+    .orders-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .order-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .order-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .order-id {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--rose-dark);
+    }
+
+    .order-meta {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .badge-pending {
+      background: var(--pending-bg);
+      color: var(--pending-fg);
+    }
+
+    .badge-confirmed {
+      background: var(--ok-bg);
+      color: var(--ok-fg);
+    }
+
+    .badge-rejected {
+      background: var(--bad-bg);
+      color: var(--bad-fg);
+    }
+
+    .order-body {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 160px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .order-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .detail-line {
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .detail-line strong {
+      color: var(--ink);
+    }
+
+    .items-box h4 {
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      color: var(--rose-dark);
+    }
+
+    .items-list {
+      list-style: none;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+    }
+
+    .items-list li {
+      padding: 4px 0;
+      border-bottom: 1px dashed #f3e4e9;
+    }
+
+    .total-box {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .receipt-box img {
+      width: 100%;
+      max-width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .receipt-box a {
+      font-size: 0.82rem;
+      color: var(--rose-dark);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .order-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .empty-state {
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px 20px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div>
+        <h1>Velouraa Orders Dashboard</h1>
+        <p>Customer orders aur advance payment receipts verify karein</p>
+      </div>
+      <div class="topbar-actions">
+        <a href="/" class="btn btn-outline">Storefront</a>
+        <form action="/logout" method="POST">
+          <button type="submit" class="btn btn-outline">Logout</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="filters">
+      <a href="/orders?status=All" class="filter-pill {% if active_status == 'All' %}active{% endif %}">
+        All ({{ counts.get('All', 0) }})
+      </a>
+      <a href="/orders?status=Pending+Verification" class="filter-pill {% if active_status == 'Pending Verification' %}active{% endif %}">
+        Pending ({{ counts.get('Pending Verification', 0) }})
+      </a>
+      <a href="/orders?status=Confirmed" class="filter-pill {% if active_status == 'Confirmed' %}active{% endif %}">
+        Confirmed ({{ counts.get('Confirmed', 0) }})
+      </a>
+      <a href="/orders?status=Rejected" class="filter-pill {% if active_status == 'Rejected' %}active{% endif %}">
+        Rejected ({{ counts.get('Rejected', 0) }})
+      </a>
+    </div>
+
+    {% if orders %}
+      <div class="orders-grid">
+        {% for order in orders %}
+          {% set st = order.get('status', 'Pending Verification') %}
+          {% set order_items = order.get('items', []) %}
+          <div class="order-card">
+            <div class="order-head">
+              <div>
+                <span class="order-id">{{ order.get('order_id', 'N/A') }}</span>
+                <span class="order-meta"> • {{ order.get('created_at', '') }}</span>
+              </div>
+              <span class="badge {% if st == 'Confirmed' %}badge-confirmed{% elif st == 'Rejected' %}badge-rejected{% else %}badge-pending{% endif %}">
+                {{ st }}
+              </span>
+            </div>
+
+            <div class="order-body">
+              <div>
+                <div class="detail-line"><strong>Customer:</strong> {{ order.get('customer_name', '') }}</div>
+                <div class="detail-line"><strong>Phone:</strong> {{ order.get('phone', '') }}</div>
+                <div class="detail-line"><strong>City:</strong> {{ order.get('city', '') }}</div>
+                <div class="detail-line"><strong>Address:</strong> {{ order.get('address', '') }}</div>
+                <div class="detail-line"><strong>Payment:</strong> {{ order.get('payment_method', '') }}</div>
+                {% if order.get('transaction_id') %}
+                  <div class="detail-line"><strong>TID:</strong> {{ order.get('transaction_id') }}</div>
+                {% endif %}
+                {% if order.get('verified_at') %}
+                  <div class="detail-line"><strong>Updated At:</strong> {{ order.get('verified_at') }}</div>
+                {% endif %}
+              </div>
+
+              <div class="items-box">
+                <h4>Ordered Items</h4>
+                {% if order_items is iterable and order_items is not string and order_items is not mapping and order_items|length > 0 %}
+                  <ul class="items-list">
+                    {% for item in order_items %}
+                      {% if item is mapping %}
+                        <li>{{ item.get('name', 'Item') }} × {{ item.get('qty', 1) }} — Rs. {{ item.get('price', 0) }}</li>
+                      {% else %}
+                        <li>{{ item }}</li>
+                      {% endif %}
+                    {% endfor %}
+                  </ul>
+                {% else %}
+                  <p class="order-meta">No item details available.</p>
+                {% endif %}
+                <div class="total-box">
+                  Subtotal: Rs. {{ order.get('subtotal', 0) }} | Delivery: Rs. {{ order.get('delivery_fee', 0) }}<br />
+                  Grand Total: Rs. {{ order.get('grand_total', 0) }}
+                </div>
+              </div>
+
+              <div class="receipt-box">
+                {% if order.get('receipt_url') %}
+                  <img src="{{ order.get('receipt_url') }}" alt="Payment Receipt" />
+                  <a href="{{ order.get('receipt_url') }}" target="_blank" rel="noopener noreferrer">View Full Receipt</a>
+                {% else %}
+                  <span class="order-meta">No receipt</span>
+                {% endif %}
+              </div>
+            </div>
+
+            <div class="order-actions">
+              <form action="/orders/{{ order.get('order_id') }}/confirm" method="POST">
+                <button type="submit" class="btn btn-confirm">Confirm Order</button>
+              </form>
+              <form action="/orders/{{ order.get('order_id') }}/reject" method="POST">
+                <button type="submit" class="btn btn-reject">Reject Order</button>
+              </form>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        Koi order nahi mila is filter ke mutabiq.
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>
